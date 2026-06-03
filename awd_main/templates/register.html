@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block content %}
+{% load crispy_forms_tags %}
+<div class="container mt-5" style="max-width: 600px;">
+<h2 class="text-center">Register</h2>
+    <form action="{% url 'register' %}" method="POST">
+        {% csrf_token %}
+        <div class="form-group">
+            {{ form | crispy }}
+        </div>
+        <div class="form-group">
+  
+            <input type="submit" value="register" class="btn btn-success">
+             {% include 'alerts.html' %}
+        </div>
+    </form>
+</div>
+
+{% endblock %}
+<!-- password2%3Ddfgdfg555 -->
+[71dk44TErB6
