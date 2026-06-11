@@ -19,16 +19,10 @@ def celery_test_task():
 def import_data_task( file_path, model_name):
     try:
         call_command("importdata", file_path, model_name)
-        # we cant pass the request to the celery tasks so below is useless:
-        # messages.success(request, "Data Imported Successfully")
+       
     except Exception as e:
-        # raise e
-        return e
-        # messages.error(request, str(e))
-    # mail_subject='import data completed'
-    # message='tyour data import has beed successfull'
-    # to_email= settings.DEFAULT_TO_EMIAL
-    # send_email_notification(mail_subject,message,to_email)
+ 
+        return e 
     return "Data imported successfully"
 
 

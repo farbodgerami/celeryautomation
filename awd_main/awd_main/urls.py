@@ -14,28 +14,58 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
+
 from django.conf.urls.static import static
 from django.contrib import admin
-from django.urls import path,include
+from django.urls import path, include
 from . import views
 from django.http import JsonResponse
-
 from django.conf import settings
+from drf_yasg.views import get_schema_view
+from drf_yasg import openapi
+from rest_framework import permissions
+
+schema_view = get_schema_view(
+    openapi.Info(
+        title="Authors Haven API",
+        default_version="v1",
+        description="Api endpoints for Autors Haven API Course",
+        contact=openapi.Contact(email="mygmail@gmail.com"),
+        terms_of_service="https://www.google.com/policies/terms/",
+        license=openapi.License(name="BSD License"),
+    ),
+    public=True,
+    permission_classes=(permissions.AllowAny,),
+)
+
 
 def health(request):
     return JsonResponse({"status": "ok"})
 
-urlpatterns = ([
-    path("admin/", admin.site.urls),
-    path('',views.home,name='home'),
-    path("health/", health),
-    path('',include('dataentry.urls')),
-    path('celery-test/',views.celery_test),
-    path('register/',views.register,name='register'),
-    path('login/',views.login,name='login'),path('logout/',views.logout,name='logout'),
-    path('emails/',include('emails.urls')),
-    path('ckeditor/', include('ckeditor_uploader.urls')),       
-    path('imagecompression/',include('image_compression.urls'))
-]+ static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
- + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
+
+urlpatterns = (
+    [
+        path("redoc/", schema_view.with_ui("redoc", cache_timeout=0)),
+        path(
+            "swagger/",
+            schema_view.with_ui("swagger", cache_timeout=0),
+            name="schema-swagger-ui",
+        ),
+        path(
+            "schema.json", schema_view.without_ui(cache_timeout=0), name="schema-json"
+        ),
+        path("admin/", admin.site.urls),
+        path("", views.home, name="home"),
+        path("health/", health),
+        path("", include("dataentry.urls")),
+        path("celery-test/", views.celery_test),
+        path("register/", views.register, name="register"),
+        path("login/", views.login, name="login"),
+        path("logout/", views.logout, name="logout"),
+        path("emails/", include("emails.urls")),
+        path("ckeditor/", include("ckeditor_uploader.urls")),
+        path("imagecompression/", include("image_compression.urls")),
+    ]
+    + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+    + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
 )

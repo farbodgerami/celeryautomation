@@ -94,14 +94,4 @@ volumes:
   redis_data:
     external: true
 
-
- 
-
-    # "npm i axios cookie moment react-data-table-component react-js-pagination react-toastify --save"
-
- 
- 
-# networks:
-#   postgresnetwork:
-#     external: true
  

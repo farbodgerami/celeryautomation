@@ -1,27 +1,20 @@
 import os
 from dotenv import load_dotenv
 
-# Load environment variables from .env file
 load_dotenv()
 
 from pathlib import Path
 from django.contrib.messages import constants as messages
-# Build paths inside the project like this: BASE_DIR / 'subdir'.
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
-# Quick-start development settings - unsuitable for production
-# See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
-
-# SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = "django-insecure-d78qyuus@mg3a56f^g3m*8k@a)*9z$er(^xszeoyc^3l@jexdg"
 
-SECRET_KEY=os.getenv("SECRET_KEY")
+SECRET_KEY = os.getenv("SECRET_KEY")
 DEBUG = os.getenv("DEBUG", "False").lower() in ("true", "1", "yes")
 ALLOWED_HOSTS = []
 
-
-# Application definition
 
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -29,8 +22,16 @@ INSTALLED_APPS = [
     "django.contrib.contenttypes",
     "django.contrib.sessions",
     "django.contrib.messages",
-    "django.contrib.staticfiles","dataentry","uploads",'crispy_forms','crispy_bootstrap5','emails','ckeditor',
-'ckeditor_uploader','image_compression'
+    "django.contrib.staticfiles",
+    "drf_yasg",
+    "dataentry",
+    "uploads",
+    "crispy_forms",
+    "crispy_bootstrap5",
+    "emails",
+    "ckeditor",
+    "ckeditor_uploader",
+    "image_compression",
 ]
 
 MIDDLEWARE = [
@@ -48,7 +49,7 @@ ROOT_URLCONF = "awd_main.urls"
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
-        "DIRS": ['templates'],
+        "DIRS": ["templates"],
         "APP_DIRS": True,
         "OPTIONS": {
             "context_processors": [
@@ -63,9 +64,6 @@ TEMPLATES = [
 WSGI_APPLICATION = "awd_main.wsgi.application"
 
 
-# Database
-# https://docs.djangoproject.com/en/5.2/ref/settings/#databases
-
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.postgresql_psycopg2",
@@ -77,9 +75,6 @@ DATABASES = {
     }
 }
 
-
-# Password validation
-# https://docs.djangoproject.com/en/5.2/ref/settings/#auth-password-validators
 
 AUTH_PASSWORD_VALIDATORS = [
     {
@@ -97,9 +92,6 @@ AUTH_PASSWORD_VALIDATORS = [
 ]
 
 
-# Internationalization
-# https://docs.djangoproject.com/en/5.2/topics/i18n/
-
 LANGUAGE_CODE = "en-us"
 
 TIME_ZONE = "UTC"
@@ -109,61 +101,32 @@ USE_I18N = True
 USE_TZ = True
 
 
-# Static files (CSS, JavaScript, Images)
-# https://docs.djangoproject.com/en/5.2/howto/static-files/
-
 STATIC_URL = "static/"
-STATIC_ROOT = BASE_DIR/"static/"
-STATICFILES_DIRS =['awd_main/static','templates']
-
-# Default primary key field type
-# https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
+STATIC_ROOT = BASE_DIR / "static/"
+STATICFILES_DIRS = ["awd_main/static", "templates"]
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
-MEDIA_URL='/media/'
-MEDIA_ROOT=BASE_DIR/'media/'
+MEDIA_URL = "/media/"
+MEDIA_ROOT = BASE_DIR / "media/"
 
 
-MESSAGE_TAGS ={
-    messages.ERROR: "danger",50:"critical"
-}
-
- 
-CELERY_BROKER_URL=os.getenv("CELERY_BROKER_URL"),
-# email configuration:
-# EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
- 
-# EMAIL_HOST = "smtp.gmail.com"
-# EMAIL_HOST_USER = "fb.gerami@gmail.com"
-# EMAIL_HOST_PASSWORD = "<password>"
-# EMAIL_PORT = 587
-# EMAIL_USE_TLS = True
-# the email you send, the user will see this:
-DEFAULT_FROM_EMAIL='Automate with Django < fb.gerami@gmail.com>'
-DEFAULT_TO_EMIAL ='fb.gerami@gmail.com'
+MESSAGE_TAGS = {messages.ERROR: "danger", 50: "critical"}
 
 
-CRISPY_TEMPLATE_PACK = 'bootstrap5'
+CELERY_BROKER_URL = (os.getenv("CELERY_BROKER_URL"),)
 
-# this must be set correctly otherwise it wont show in admin panel
+DEFAULT_FROM_EMAIL = "Automate with Django < fb.gerami@gmail.com>"
+DEFAULT_TO_EMIAL = "fb.gerami@gmail.com"
+
+
+CRISPY_TEMPLATE_PACK = "bootstrap5"
+
 CKEDITOR_BASEPATH = "/static/ckeditor/ckeditor/"
 CKEDITOR_UPLOAD_PATH = "ck/uploads/"
-CKEDITOR_FILENAME_GENERATOR = 'utils.get_filename'
+CKEDITOR_FILENAME_GENERATOR = "utils.get_filename"
 
 CKEDITOR_CONFIGS = {
-    'default': {
-        'toolbar': 'full',
+    "default": {
+        "toolbar": "full",
     },
 }
-
-# CKEDITOR_CONFIGS = {
-#     'default': {
-#         'toolbar': 'Custom',
-#         'toolbar_Custom': [
-#             ['Bold', 'Italic', 'Underline'],
-#             ['NumberedList', 'BulletedList', '-', 'Outdent', 'Indent', '-', 'JustifyLeft', 'JustifyCenter', 'JustifyRight', 'JustifyBlock'],
-#             ['Link', 'Unlink'],
-#             ['RemoveFormat', 'Source']
-#         ]
-#     }
-# }
