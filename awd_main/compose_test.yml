@@ -1,0 +1,100 @@
+
+services:
+  autopostgresql:
+    image: postgres:14 
+    container_name: autopostgresql
+    volumes:
+      - auto_postgres:/var/lib/postgresql/data
+    restart: always
+    env_file: .env
+    ports:
+      - "5433:5432"
+ 
+  backend:
+    container_name: backend
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+     - static_files_volume:/static
+    #  - ./media:/media
+     - .:/app
+
+    restart: always
+    ports:
+      - "8000:8000"
+   
+    env_file: .env   
+    depends_on:
+      - autopostgresql
+  
+  worker:
+    container_name: worker1
+    build: .
+ 
+    command: celery -A core.celery worker --pool=prefork --concurrency=5 --autoscale=10,3 -l info 
+
+    env_file: .env
+    networks:
+        - edu
+    volumes:
+      - .:/app
+    depends_on:
+      - backend
+      - redis
+  
+  beat:
+    container_name: beat
+    build: .
+    command: celery -A core beat -l info
+    volumes:
+      - .:/app
+    env_file: .env
+    networks:
+      - edu
+    depends_on:
+      - redis
+      - backend
+ 
+ 
+  nginx:
+    restart: always
+    container_name: nginx
+    build: 
+      context: ./nginx/
+      dockerfile: Dockerfile
+    ports:
+      - "81:8080"
+    depends_on:
+      - backend
+    volumes:
+     - static_files_volume:/static
+  
+  redis:
+    container_name: redis
+    ports:
+        - 6379:6379
+    image: redis:6.0-alpine
+    volumes:
+    - redis_data:/root/redis
+
+ 
+volumes:
+  static_files_volume:
+    external: true
+  auto_postgres:
+    external: true
+  redis_data:
+    external: true
+
+
+ 
+
+    # "npm i axios cookie moment react-data-table-component react-js-pagination react-toastify --save"
+
+ 
+ 
+# networks:
+#   postgresnetwork:
+#     external: true
+ 
