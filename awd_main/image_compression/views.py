@@ -4,7 +4,26 @@ from PIL import Image
 import io
  
 def compress(request):
-    user=request.user
+    """
+        Handle image compression requests.
+    
+        This view processes both GET and POST requests. For POST requests, it
+        validates the uploaded image and compression quality using
+        CompressImageForm, compresses the image to JPEG format using Pillow,
+        saves the compressed image to the model, and redirects back to the
+        compression page. For GET requests, it displays an empty compression
+        form.
+    
+        Args:
+            request (HttpRequest): The HTTP request object containing the
+                uploaded image and compression settings.
+    
+        Returns:
+            HttpResponse: Renders the compression form for GET requests.
+            HttpResponseRedirect: Redirects to the compression page after a
+                successful image compression.
+    """
+
     if request.method== 'POST':
         form=CompressImageForm(request.POST,request.FILES)
         if form.is_valid():

@@ -9,6 +9,23 @@ from .tasks import *
 
   
 def import_data(request):
+    """
+        Handle data import requests.
+    
+        On POST requests, uploads the selected file, stores the associated model
+        name, and queues the data import as a background task using Celery.
+        A success message is displayed to the user after the task is queued.
+    
+        On GET requests, retrieves the available custom models and renders the
+        data import page.
+    
+        Args:
+            request: The Django HTTP request object.
+    
+        Returns:
+            HttpResponse: The rendered import data page or a redirect to the
+            import data view after a successful POST request.
+    """
    
     if request.method == "POST":
         file_path = request.FILES.get("file_path")
@@ -35,6 +52,23 @@ def import_data(request):
 
 
 def export_data(request):
+    """
+        Handle data export requests.
+    
+        On POST requests, retrieves the selected model name and queues the data
+        export as a background task using Celery. A success message is displayed
+        to the user after the task is queued.
+    
+        On GET requests, retrieves the available custom models and renders the
+        data export page.
+    
+        Args:
+            request: The Django HTTP request object.
+    
+        Returns:
+            HttpResponse: The rendered export data page or a redirect to the
+            export data view after a successful POST request.
+        """
     if request.method =='POST':
         model_name=request.POST.get('model_name')
          
@@ -47,3 +81,16 @@ def export_data(request):
        context = {"custom_models": custom_models}
 
     return render(request,'dataentry/exportdata.html',context)
+
+
+
+
+
+
+
+
+
+
+
+
+ 
